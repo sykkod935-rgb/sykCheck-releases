@@ -1,5 +1,5 @@
 # sykCheck
-
+Disclaimer! This project does for learning.
 **Lightweight Native Price Check & Stash Regex Overlay for Path of Exile 2 (Windows 10/11)**
 
 [English](#english) • [ภาษาไทย](#ภาษาไทย) • [Download Latest Release](https://github.com/sykkod935-rgb/sykCheck-releases/releases/latest)
