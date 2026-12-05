@@ -1,0 +1,971 @@
+/* ==========================================================================
+   CLICK-THROUGH STARTUP / POE2 LINKED TOAST NOTIFICATION (FADE-OUT)
+   ========================================================================== */
+.toast-window-root {
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.toast-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  background: rgba(10, 11, 14, 0.94);
+  border: 1px solid rgba(212, 178, 106, 0.55);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.78);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.toast-card.toast-linked {
+  border-color: rgba(118, 214, 148, 0.65);
+}
+
+.toast-card.toast-visible {
+  opacity: 1;
+  transform: translateY(0);
+  animation: toastSlideIn 0.25s ease-out;
+}
+
+.toast-card.toast-fading {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-icon {
+  font-size: 16px;
+  color: var(--min-accent);
+  flex-shrink: 0;
+}
+
+.toast-linked .toast-icon {
+  color: #7ee29f;
+}
+
+.toast-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.toast-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #f4efe4;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toast-subtitle {
+  font-size: 10.5px;
+  color: #a8a39a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   MAGEBLOOD LEGACY VERSION & MOD VARIANT SELECTOR
+   ========================================================================== */
+.mageblood-legacy-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+  background: rgba(232, 114, 40, 0.1);
+  border: 1px solid rgba(232, 114, 40, 0.42);
+}
+
+.legacy-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legacy-bar-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #f0a46e;
+}
+
+.legacy-mode-group {
+  display: inline-flex;
+  border: 1px solid var(--min-line-strong);
+}
+
+.legacy-pill {
+  padding: 2px 8px;
+  font-size: 10.5px;
+  background: transparent;
+  border: none;
+  color: var(--min-muted);
+  cursor: pointer;
+}
+
+.legacy-pill:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.legacy-pill.active {
+  background: var(--min-accent);
+  color: #100e0a;
+  font-weight: 700;
+}
+
+.legacy-pill.legacy-gold.active {
+  background: #a29162;
+  color: #100e0a;
+}
+
+.legacy-flask-presets {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legacy-sub {
+  font-size: 10px;
+  color: var(--min-muted);
+}
+
+.tag-legacy {
+  background: rgba(232, 114, 40, 0.22);
+  border: 1px solid rgba(232, 114, 40, 0.65);
+  color: #f5b482;
+}
+
+.mod-variant-select {
+  padding: 1px 4px;
+  font-size: 9.5px;
+  background: rgba(162, 145, 98, 0.16);
+  border: 1px solid rgba(162, 145, 98, 0.55);
+  color: #f0dfb2;
+  outline: none;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* PoE 2 Mageblood VARIANT Badge, Dark Dropdown & Duplicate Count */
+.mageblood-dup-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  font-size: 11px;
+  background: rgba(212, 150, 42, 0.14);
+  border: 1px solid rgba(212, 150, 42, 0.45);
+  color: #f4d898;
+  align-self: flex-start;
+}
+
+.mageblood-dup-lbl {
+  color: var(--min-muted);
+}
+
+.mageblood-dup-val {
+  color: #ffd982;
+}
+
+.tag-variant {
+  background: #b56e17;
+  color: #fff6e5;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 1px 5px;
+}
+
+.mod-variant-select {
+  padding: 2px 6px;
+  font-size: 11.5px;
+  background-color: #14161b;
+  border: 1px solid rgba(212, 166, 74, 0.45);
+  color: #f0e4cc;
+  outline: none;
+  cursor: pointer;
+  max-width: 240px;
+}
+
+.mod-variant-select option {
+  background-color: #12141a;
+  color: #f0e4cc;
+}
+
+/* ==========================================================================
+   ULTRA-COMPACT ITEM HEADER, NO-SCROLL FILTER PANEL, SPLIT/MERGE x2 & LOCKED BARS
+   ========================================================================== */
+.locked-topbar {
+  cursor: default !important;
+}
+
+.overlay-body {
+  padding: 6px 8px;
+  gap: 5px;
+}
+
+.top-summary-card.compact-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  padding: 6px 8px;
+  min-height: 30px;
+}
+
+.summary-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.summary-base-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ddd8cf;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
+}
+
+.summary-base-name.is-unique {
+  color: #e69b5c;
+}
+
+.summary-right-inline {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.summary-stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.summary-sub-metrics {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11.5px;
+}
+
+.summary-sub-metrics .def-sub {
+  font-size: 11.5px;
+  color: var(--min-muted);
+}
+
+.summary-sub-metrics .def-sub strong {
+  color: #e6e3dd;
+  font-weight: 700;
+}
+
+.summary-sub-metrics .def-sub.def-ele strong {
+  color: #82bfff;
+}
+
+.summary-sub-metrics .def-sub.def-chaos strong {
+  color: #d685e6;
+}
+
+/* Dedicated Separated Row for No-Attack-Speed DPS & No-Rune Defense */
+.summary-calc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 6px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.calc-row-tag {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  flex-shrink: 0;
+}
+
+.calc-tag-dps {
+  color: #f4d896;
+  background: rgba(212, 178, 106, 0.14);
+  border: 1px solid rgba(212, 178, 106, 0.35);
+}
+
+.calc-tag-def {
+  color: #7ee8de;
+  background: rgba(87, 214, 204, 0.14);
+  border: 1px solid rgba(87, 214, 204, 0.38);
+}
+
+.calc-row-items {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.calc-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 1px 6px;
+  font-size: 11.5px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.calc-chip-teal {
+  background: rgba(87, 214, 204, 0.1);
+  border-color: rgba(87, 214, 204, 0.35);
+}
+
+.calc-lbl {
+  font-size: 10px;
+  color: var(--min-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.calc-val {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #f4ece0;
+}
+
+.calc-chip-teal .calc-val {
+  color: #8bf0e8;
+}
+
+.summary-stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 4px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--min-line);
+}
+
+.summary-stat-chip.active {
+  background: rgba(212, 178, 106, 0.14);
+  border-color: rgba(212, 178, 106, 0.55);
+}
+
+.compact-summary .def-pill {
+  padding: 2px 6px;
+  font-size: 12px;
+  gap: 4px;
+}
+
+.compact-summary .def-val {
+  font-size: 13px;
+}
+
+.compact-summary .summary-mini-input {
+  width: 42px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 1px 2px;
+}
+
+.compact-base-lbl {
+  font-size: 12.5px;
+  color: var(--min-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 155px;
+}
+
+/* Readable Compact FilterPanel: show ALL modifier lines clearly */
+.poe-filters {
+  gap: 5px;
+}
+
+.prop-filters {
+  gap: 4px;
+}
+
+.prop-chip,
+.prop-chip-input {
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+.poe-mods-box {
+  padding: 4px 0;
+}
+
+.mods-toolbar {
+  margin-bottom: 3px;
+}
+
+.mods-heading {
+  font-size: 11.5px;
+}
+
+.mods-list {
+  max-height: none;
+  overflow-y: visible;
+  gap: 2px;
+}
+
+.mod-section-hdr {
+  padding: 3px 4px 1px;
+  margin-top: 2px;
+  font-size: 9.5px;
+}
+
+.poe-mod-row {
+  padding: 3px 6px;
+  gap: 5px;
+  min-height: 24px;
+}
+
+.mod-left {
+  gap: 5px;
+}
+
+.mod-text {
+  font-size: 12.5px;
+}
+
+.bound-input {
+  width: 44px;
+  padding: 2px 3px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Hide browser number spin arrows so min/max boxes stay crisp & spacious */
+.bound-input::-webkit-outer-spin-button,
+.bound-input::-webkit-inner-spin-button,
+.summary-mini-input::-webkit-outer-spin-button,
+.summary-mini-input::-webkit-inner-spin-button,
+.mini-num-input::-webkit-outer-spin-button,
+.mini-num-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.search-controls {
+  gap: 4px;
+}
+
+.compact-select {
+  min-width: 0;
+  flex: 1;
+  padding: 4px 4px;
+  font-size: 11px;
+}
+
+.compact-select option {
+  background-color: #161512;
+  color: #e6e6df;
+}
+
+.poe-search-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 5px 12px;
+  font-size: 12px;
+}
+
+.poe-search-btn.is-dirty {
+  box-shadow: 0 0 0 1px #f6dc9b, 0 0 10px rgba(212, 178, 106, 0.45);
+}
+
+/* Clickable Split Ã—2 & Re-merge Buttons */
+.mod-merge-btn,
+.mod-remerge-btn {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border: 1px solid rgba(212, 178, 106, 0.55);
+  background: rgba(212, 178, 106, 0.18);
+  color: #f6dc9b;
+  cursor: pointer;
+  flex-shrink: 0;
+  line-height: 1.2;
+}
+
+.mod-merge-btn:hover,
+.mod-remerge-btn:hover {
+  background: rgba(212, 178, 106, 0.34);
+  border-color: #f4d282;
+  color: #ffffff;
+}
+
+.mod-remerge-btn {
+  border-color: rgba(120, 178, 255, 0.5);
+  background: rgba(88, 138, 232, 0.18);
+  color: #b4d2ff;
+}
+
+.mod-remerge-btn:hover {
+  background: rgba(88, 138, 232, 0.34);
+  border-color: #9ec4ff;
+}
+
+/* DPS & Defense Stats Strip inside ListingCard */
+.poe-card-stats-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  padding: 3px 6px;
+  margin-bottom: 4px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--min-line);
+}
+
+.card-stat-chip {
+  font-size: 10.5px;
+  color: var(--min-muted);
+}
+
+.card-stat-chip strong {
+  color: #f0ece4;
+  font-weight: 700;
+}
+
+.card-stat-chip.stat-dps strong {
+  color: #f4d68c;
+}
+
+.card-stat-chip.stat-ele strong {
+  color: #7eb8ff;
+}
+
+.card-stat-chip.stat-es strong {
+  color: #8cb8ff;
+}
+
+/* Flush-top Price Check shell (0px gap from top edge of game) */
+.overlay-shell.pc-flush-top {
+  padding: 0 5px 5px 5px;
+}
+
+.overlay-shell.pc-flush-top .min-frame {
+  border-top: none;
+}
+
+/* Map & Tablet Window Pin Controls */
+.pin-icon-btn.pinned {
+  background: rgba(212, 178, 106, 0.24);
+  border-color: rgba(212, 178, 106, 0.72);
+  color: #f6dc9b;
+}
+
+.pin-icon-btn.pinned:hover {
+  background: rgba(212, 178, 106, 0.34);
+  color: #ffffff;
+}
+
+.pin-badge {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 1px 5px;
+  border: 1px solid rgba(212, 178, 106, 0.55);
+  background: rgba(212, 178, 106, 0.16);
+  color: #f4d68c;
+  flex-shrink: 0;
+}
+
+.pin-footer-tag {
+  color: #f4d68c;
+  font-weight: 600;
+}
+
+/* Currency Orb Icons on Corrupted & Fractured Buttons */
+.prop-orb-icon {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85));
+}
+
+.prop-chip-corrupted.state-yes,
+.prop-chip-corrupted.item-is-corrupted:not(.state-no) {
+  border-color: rgba(220, 74, 74, 0.55);
+}
+
+.prop-chip-corrupted.state-yes {
+  background: rgba(210, 52, 52, 0.2);
+  color: #ffb8b8;
+}
+
+/* Dedicated Gem Price Check Filter Panel (Level / Quality / Corrupted) */
+.gem-filters-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 2px 0;
+}
+
+.gem-filter-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 7px 9px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--min-line-strong);
+  color: var(--min-text);
+  transition: all 0.12s ease;
+}
+
+.gem-filter-card.active {
+  background: rgba(27, 162, 155, 0.14);
+  border-color: rgba(68, 214, 206, 0.58);
+}
+
+.gem-filter-toggle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.gem-filter-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--min-muted);
+}
+
+.gem-filter-card.active .gem-filter-label {
+  color: #8bf0e8;
+}
+
+.gem-filter-cur {
+  font-size: 11px;
+  font-weight: 700;
+  color: #e6e3dd;
+}
+
+.gem-qual-cur {
+  color: #8cb8ff;
+}
+
+.gem-filter-input-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  background: rgba(0, 0, 0, 0.36);
+  border: 1px solid var(--min-line);
+}
+
+.gem-input-prefix,
+.gem-input-suffix {
+  font-size: 11px;
+  color: var(--min-muted);
+}
+
+.gem-filter-input {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+}
+
+.gem-corrupt-card {
+  cursor: pointer;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.gem-corrupt-card:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.gem-corrupt-card.state-yes {
+  background: rgba(210, 52, 52, 0.2);
+  border-color: rgba(235, 86, 86, 0.68);
+}
+
+.gem-corrupt-card.state-yes .gem-filter-label {
+  color: #ffa6a6;
+}
+
+.gem-corrupt-card.state-no {
+  background: rgba(68, 178, 120, 0.14);
+  border-color: rgba(88, 212, 146, 0.55);
+}
+
+.gem-corrupt-card.state-no .gem-filter-label {
+  color: #9bf0c2;
+}
+
+.gem-corrupt-val-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.gem-corrupt-val-row .prop-orb-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.gem-corrupt-val {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #f0ece4;
+}
+
+/* Bottom-Left App Icon across all windows */
+.footer-app-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85));
+}
+
+.settings-footer-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toast-app-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.9));
+}
+
+.unique-base-sub {
+  color: #d6965c;
+  padding-right: 4px;
+  border-right: 1px solid var(--min-line);
+}
+
+/* Color-Coded Tablet Category Highlights */
+.tablet-kind-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-color: var(--tab-border);
+  background: var(--tab-tint);
+  color: #ddd8cf;
+}
+
+.tablet-kind-chip:hover {
+  border-color: var(--tab-accent);
+  color: #ffffff;
+}
+
+.tablet-kind-chip.active {
+  background: var(--tab-active-bg);
+  border-color: var(--tab-accent);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px var(--tab-border);
+}
+
+.tablet-kind-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tab-accent);
+  box-shadow: 0 0 6px var(--tab-accent);
+  flex-shrink: 0;
+}
+
+.tablet-mod-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 5px 6px;
+  margin-bottom: 4px;
+  background: var(--tab-tint);
+  border: 1px solid var(--tab-border);
+  border-left: 3px solid var(--tab-accent);
+}
+
+.tablet-group-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 4px;
+  margin: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--tab-accent) !important;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+}
+
+.tablet-group-hdr-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tablet-group-count {
+  font-size: 9.5px;
+  padding: 1px 5px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--tab-border);
+  color: var(--tab-accent);
+}
+
+.tablet-mod-item {
+  border-left: 2px solid transparent;
+  background: rgba(10, 10, 14, 0.55);
+}
+
+.tablet-mod-item:hover {
+  border-color: var(--tab-border);
+  border-left-color: var(--tab-accent);
+  background: rgba(16, 16, 22, 0.85);
+}
+
+.tablet-mod-item.active {
+  background: var(--tab-active-bg) !important;
+  border-color: var(--tab-accent) !important;
+  border-left: 3px solid var(--tab-accent) !important;
+  color: #ffffff !important;
+}
+
+/* Top-Right Item Rarity Badge (Normal / Magic / Rare / Unique / Gem / Currency) */
+.pc-rarity-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--bar-text, var(--min-text));
+  margin-right: 2px;
+  flex-shrink: 0;
+}
+
+.pc-rarity-badge.rarity-normal {
+  border-color: rgba(230, 226, 220, 0.35);
+  background: rgba(230, 226, 220, 0.08);
+  color: #e6e2dc;
+}
+
+.pc-rarity-badge.rarity-magic {
+  border-color: rgba(136, 136, 255, 0.55);
+  background: rgba(136, 136, 255, 0.14);
+  color: #a6a6ff;
+}
+
+.pc-rarity-badge.rarity-rare {
+  border-color: rgba(255, 255, 119, 0.52);
+  background: rgba(255, 255, 119, 0.12);
+  color: #ffff88;
+}
+
+.pc-rarity-badge.rarity-unique {
+  border-color: rgba(232, 114, 40, 0.65);
+  background: rgba(232, 114, 40, 0.18);
+  color: #ff9a52;
+}
+
+.pc-rarity-badge.rarity-gem {
+  border-color: rgba(27, 162, 155, 0.6);
+  background: rgba(27, 162, 155, 0.16);
+  color: #5ce6dd;
+}
+
+.pc-rarity-badge.rarity-currency {
+  border-color: rgba(170, 158, 130, 0.55);
+  background: rgba(170, 158, 130, 0.14);
+  color: #dfd2b4;
+}
+
+/* Bottom-Right Active League Badge in Price Check Footer */
+.footer-right {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  max-width: 45%;
+}
+
+.footer-league-pill {
+  padding: 1px 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #f3d796;
+  background: rgba(212, 178, 106, 0.12);
+  border: 1px solid rgba(212, 178, 106, 0.35);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* No-Rune Defense & No-Attack-Speed Hit Badges */
+.def-norune {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 0 4px;
+  color: #7ee8de;
+  background: rgba(87, 214, 204, 0.12);
+  border: 1px solid rgba(87, 214, 204, 0.32);
+  margin-left: 2px;
+}
+
+.def-hit-pill {
+  cursor: default;
+  border-color: rgba(212, 178, 106, 0.28);
+  background: rgba(212, 178, 106, 0.06);
+}

@@ -1,0 +1,157 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "sykCheck",
+  "version": "0.2.8",
+  "identifier": "com.syk.sykcheck",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "main",
+        "title": "sykCheck",
+        "width": 416,
+        "height": 840,
+        "minWidth": 340,
+        "minHeight": 460,
+        "resizable": true,
+        "maximizable": false,
+        "transparent": true,
+        "decorations": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "shadow": false,
+        "visible": false
+      },
+      {
+        "label": "map_tablet",
+        "title": "sykCheck - Map & Tablet",
+        "url": "index.html?mode=map_tablet",
+        "width": 500,
+        "height": 680,
+        "minWidth": 400,
+        "minHeight": 460,
+        "resizable": true,
+        "maximizable": false,
+        "transparent": true,
+        "decorations": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "shadow": false,
+        "visible": false
+      },
+      {
+        "label": "settings",
+        "title": "sykCheck - Settings",
+        "url": "index.html?mode=settings",
+        "width": 540,
+        "height": 640,
+        "minWidth": 440,
+        "minHeight": 500,
+        "resizable": true,
+        "maximizable": false,
+        "transparent": true,
+        "decorations": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "shadow": false,
+        "visible": false
+      },
+      {
+        "label": "highlight",
+        "title": "sykCheck - Highlight",
+        "url": "index.html?mode=highlight",
+        "width": 68,
+        "height": 68,
+        "resizable": false,
+        "transparent": true,
+        "decorations": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "shadow": false,
+        "visible": false,
+        "focus": false
+      },
+      {
+        "label": "toast",
+        "title": "sykCheck - Status",
+        "url": "index.html?mode=toast",
+        "width": 310,
+        "height": 68,
+        "resizable": false,
+        "transparent": true,
+        "decorations": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "shadow": false,
+        "visible": false,
+        "focus": false
+      },
+      {
+        "label": "listing_card",
+        "title": "sykCheck - Item Card",
+        "url": "index.html?mode=listing_card",
+        "width": 384,
+        "height": 520,
+        "resizable": false,
+        "maximizable": false,
+        "transparent": true,
+        "decorations": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "shadow": false,
+        "visible": false,
+        "focus": false
+      },
+      {
+        "label": "mod_bounds",
+        "title": "sykCheck - Mod Values",
+        "url": "index.html?mode=mod_bounds",
+        "width": 132,
+        "height": 280,
+        "minWidth": 18,
+        "minHeight": 56,
+        "resizable": false,
+        "maximizable": false,
+        "transparent": true,
+        "decorations": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "shadow": false,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://web.poecdn.com https://*.poecdn.com; font-src 'self'; connect-src 'self' ipc: http://ipc.localhost; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "createUpdaterArtifacts": true,
+    "targets": ["nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "compression": "lzma",
+        "displayLanguageSelector": false
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IERDRkQ3MEI4NkIxMjY0QzcKUldUSFpCSnJ1SEQ5M05lZjY4WWF5eFFhUEFjamxac0ZYaW1jVDc0TFBkTW5GWmlwaFljYmlUOTUK",
+      "endpoints": [
+        "https://github.com/sykkod935-rgb/sykCheck-releases/releases/latest/download/latest.json"
+      ]
+    }
+  }
+}

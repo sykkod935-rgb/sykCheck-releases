@@ -1,0 +1,38 @@
+[
+  {
+    "name": "fractured_boots_with_rune_and_endash",
+    "rawText": "Item Class: Boots\nRarity: Rare\nRune Goad\nWanderer Shoes\n--------\nQuality: +20% (augmented)\nEvasion Rating: 210 (augmented)\nEnergy Shield: 81 (augmented)\n--------\nSockets: S S\n--------\nItem Level: 82\n--------\n{ Implicit Modifier }\n5% increased Movement Speed (implicit)\n--------\n{ Rune Modifier }\n20% increased Armour, Evasion and Energy Shield (rune)\n--------\n{ Prefix Modifier \"Cheetah's\" (Tier: 1) }\n35% increased Movement Speed (fractured)\n{ Prefix Modifier \"Seraphim's\" (Tier: 1) }\n92(92–100)% increased Evasion and Energy Shield\n{ Suffix Modifier \"of the Tempest\" (Tier: 3) }\n+31(31-35)% to Lightning Resistance",
+    "expectedQuality": 20,
+    "expectedHasFractured": true,
+    "expectedMods": [
+      { "cleanText": "5% increased Movement Speed", "modType": "implicit", "isFractured": false },
+      { "cleanText": "20% increased Armour, Evasion and Energy Shield", "modType": "rune", "isFractured": false },
+      { "cleanText": "35% increased Movement Speed", "modType": "fractured", "isFractured": true },
+      { "cleanText": "92% increased Evasion and Energy Shield", "modType": "explicit", "isFractured": false },
+      { "cleanText": "+31% to Lightning Resistance", "modType": "explicit", "isFractured": false }
+    ]
+  },
+  {
+    "name": "unique_with_skill_implicit_unscalable_and_mutated",
+    "rawText": "Item Class: Body Armours\nRarity: Unique\nTempest Garb\nGrand Regalia\n--------\nQuality: +12% (augmented)\nArmour: 480 (augmented)\n--------\nItem Level: 82\n--------\n{ Implicit Modifier }\nGrants Skill: Level 18 Blink (implicit)\n--------\n{ Unique Modifier — Rune }\n100(80-120%)% increased effect of Socketed Runes — Unscalable Value\n(Socketed Runes grant additional bonuses)\n{ Unique Modifier }\n+85(70-100) to maximum Life (mutated)\n{ Unique Modifier }\n+15% to Fire Resistance (sanctified)",
+    "expectedQuality": 12,
+    "expectedHasFractured": false,
+    "expectedMods": [
+      { "cleanText": "Grants Skill: Level 18 Blink", "modType": "skill", "isFractured": false },
+      { "cleanText": "100% increased effect of Socketed Runes", "modType": "explicit", "isFractured": false },
+      { "cleanText": "+85 to maximum Life", "modType": "explicit", "isFractured": false },
+      { "cleanText": "+15% to Fire Resistance", "modType": "explicit", "isFractured": false }
+    ]
+  },
+  {
+    "name": "crafted_and_rune_wand",
+    "rawText": "Item Class: Wands\nRarity: Rare\nDamnation Branch\nGalvanic Wand\n--------\nItem Level: 81\n--------\n{ Rune Modifier }\n+1 to Level of all Spell Skills (rune)\n--------\n{ Prefix Modifier \"Sapphire\" (Tier: 1) }\n+154 to maximum Mana\n{ Crafted Suffix Modifier }\n22(20-25)% increased Cast Speed (crafted)",
+    "expectedQuality": 0,
+    "expectedHasFractured": false,
+    "expectedMods": [
+      { "cleanText": "+1 to Level of all Spell Skills", "modType": "rune", "isFractured": false },
+      { "cleanText": "+154 to maximum Mana", "modType": "explicit", "isFractured": false },
+      { "cleanText": "22% increased Cast Speed", "modType": "crafted", "isFractured": false }
+    ]
+  }
+]

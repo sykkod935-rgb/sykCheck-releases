@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "patchVersion": "0.2.0",
+  "updatedAt": "2026-12-03",
+  "notes": "Template PoE 2 Patch Data Pack for sykCheck. Upload this file as poe2-patch-data.json in sykCheck-releases (main branch). Every section below except schemaVersion is optional.",
+  "waystone": {
+    "extraTokens": []
+  },
+  "tablet": {
+    "extraTokens": []
+  },
+  "bulkTags": {},
+  "magebloodLegacies": []
+}

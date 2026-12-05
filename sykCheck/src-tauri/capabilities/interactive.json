@@ -1,0 +1,9 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "interactive",
+  "description": "Border resize-dragging permission for interactive overlay windows only.",
+  "windows": ["main", "map_tablet", "settings", "mod_bounds"],
+  "permissions": [
+    "core:window:allow-start-resize-dragging"
+  ]
+}

@@ -1,0 +1,50 @@
+[package]
+name = "sykcheck"
+version = "0.2.8"
+description = "sykCheck"
+authors = ["sykCheck"]
+edition = "2024"
+
+[[bin]]
+name = "sykCheck"
+path = "src/main.rs"
+
+[lib]
+name = "sykcheck_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", default-features = false, features = ["wry", "compression", "common-controls-v6", "tray-icon"] }
+tauri-plugin-updater = "2"
+tauri-plugin-process = "2"
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls-no-provider", "system-proxy"] }
+rustls = { version = "0.23", default-features = false, features = ["ring"] }
+tokio = { version = "1", features = ["sync", "time", "rt"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_System_DataExchange",
+    "Win32_System_Memory",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_Accessibility",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+# Size & speed optimized release profile for minimal Windows .exe footprint
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[target.'cfg(not(target_os = "windows"))'.dependencies]
+arboard = { version = "3", default-features = false }
+enigo = "0.2"

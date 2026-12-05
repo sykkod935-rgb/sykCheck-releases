@@ -1,0 +1,27 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+dist-ssr/
+**/target/
+**/gen/schemas/
+
+# Built executables, installers & local release files (distribute via GitHub Releases)
+*.exe
+*.msi
+*.pdb
+*.sig
+*.log
+*.local
+/latest.json
+/vaal ord.ico
+/vaal ord.png
+/vaal syk.jpg
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.suo
+*.sw?

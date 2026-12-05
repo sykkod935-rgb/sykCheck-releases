@@ -1,0 +1,1619 @@
+/* ==========================================================================
+   POE 2 ORNATE TOOLTIP EVALUATE REDESIGN (COMPACT 1-LINE HYBRID)
+   - Ornate 3-slice header + compact centered properties + Q20% toggle
+   - Single-line Mod Rows: [Tier / Roll%] | [1-Line Centered Mod] | [min][max]
+   - Zero Scoring column, Zero Diamond Profiles, Zero hover text overlap
+   ========================================================================== */
+
+.eval-util-bar {
+  height: 24px !important;
+  min-height: 24px !important;
+  padding: 0 5px 0 8px !important;
+  background: #11110e !important;
+  border-bottom: 1px solid rgba(159, 157, 138, 0.14) !important;
+}
+
+.eval-brand-mark {
+  font-family: var(--poe-font-serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #c8ad6d;
+}
+
+.eval-collapse-btn {
+  padding: 1px 6px !important;
+  font-size: 9.5px !important;
+}
+
+/* Main Ornate Item Tooltip Card */
+.poe-eval-card {
+  display: flex;
+  flex-direction: column;
+  background: #0d0d0b;
+  border: 1px solid #4c432e;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(212, 178, 106, 0.08);
+  flex-shrink: 0;
+}
+
+.eval-item-top {
+  display: flex;
+  flex-direction: column;
+}
+
+.eval-sprite-header {
+  height: 34px;
+}
+
+.eval-sprite-header.two-line {
+  height: 46px;
+}
+
+.eval-sprite-header.is-clickable {
+  cursor: pointer;
+}
+
+.eval-sprite-header.is-clickable:hover {
+  filter: brightness(1.08) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.75));
+}
+
+.eval-sprite-header.base-active {
+  box-shadow: inset 0 -1px 0 rgba(255, 227, 160, 0.65);
+}
+
+/* Compact Centered Properties Stack */
+.eval-props-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 8px 3px;
+}
+
+.eval-meta-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.eval-prop-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  background: rgba(35, 34, 29, 0.55);
+  color: #a6a296;
+  font-family: var(--poe-font-serif);
+  font-size: 11.5px;
+  letter-spacing: 0.025em;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.eval-prop-pill.is-static {
+  cursor: default;
+}
+
+.eval-prop-pill:not(.is-static):hover {
+  background: rgba(54, 52, 44, 0.85);
+  border-color: rgba(159, 157, 138, 0.28);
+}
+
+.eval-prop-pill.active {
+  background: #2b2a24;
+  border-color: rgba(212, 178, 106, 0.48);
+  color: #e6e3da;
+}
+
+.eval-prop-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.eval-prop-lbl {
+  color: #9b978a;
+  font-weight: 400;
+}
+
+.eval-prop-val {
+  color: #f0eee7;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.eval-rarity-rare { color: #ffff77; }
+.eval-rarity-unique { color: #e87228; }
+.eval-rarity-magic { color: #8888ff; }
+.eval-rarity-normal { color: #e6e6df; }
+.eval-rarity-gem { color: #1ba29b; }
+.eval-rarity-currency { color: #aa9e82; }
+
+.eval-val-blue { color: #8c9eff; }
+.eval-val-gold { color: #f4d68c; }
+.eval-val-chaos { color: #d685e6; }
+.eval-val-teal { color: #67ddd3; }
+
+/* EE2-style Q 20% Toggle Button */
+.eval-q20-btn {
+  padding: 1px 6px;
+  font-family: var(--poe-font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border-radius: 3px;
+  background: rgba(35, 34, 29, 0.85);
+  border: 1px solid rgba(159, 157, 138, 0.28);
+  color: #a6a296;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.eval-q20-btn:hover {
+  border-color: rgba(212, 178, 106, 0.55);
+  color: #f4dfb0;
+}
+
+.eval-q20-btn.active {
+  background: rgba(212, 178, 106, 0.2);
+  border-color: rgba(212, 178, 106, 0.72);
+  color: #f6e0a8;
+}
+
+.eval-catalyst-select {
+  height: 18px;
+  padding: 0 4px;
+  font-family: var(--poe-font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: 3px;
+  background: rgba(22, 22, 19, 0.92);
+  border: 1px solid rgba(159, 157, 138, 0.3);
+  color: #d6cfba;
+  cursor: pointer;
+  outline: none;
+}
+
+.eval-catalyst-select:hover,
+.eval-catalyst-select:focus {
+  border-color: rgba(212, 178, 106, 0.65);
+  color: #f6e0a8;
+}
+
+.eval-mod-projected {
+  box-shadow: inset 0 0 0 1px rgba(103, 221, 211, 0.35);
+}
+
+.eval-inline-input {
+  width: 32px;
+  height: 16px;
+  margin-left: 2px;
+  padding: 0 2px;
+  font-family: var(--poe-font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  background: rgba(10, 10, 8, 0.9);
+  border: 1px solid #59523d;
+  border-radius: 3px;
+  color: #ffffff;
+  outline: none;
+}
+
+.eval-inline-input:focus {
+  border-color: var(--min-accent);
+}
+
+.eval-inline-input::-webkit-outer-spin-button,
+.eval-inline-input::-webkit-inner-spin-button,
+.eval-1line-input::-webkit-outer-spin-button,
+.eval-1line-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.eval-combat-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+}
+
+.eval-def-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.eval-sub-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--poe-font-sans);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  color: #9e9a8d;
+}
+
+.eval-sub-metrics strong {
+  color: #e6e3da;
+  font-weight: 700;
+}
+
+.eval-prop-static {
+  font-family: var(--poe-font-serif);
+  font-size: 11.5px;
+  color: #9b978a;
+}
+
+.eval-prop-static strong {
+  color: #f0eee7;
+}
+
+/* Ornate PoE 2 Horizontal Gold-Faded Divider */
+.poe-gold-divider {
+  height: 1px;
+  width: 84%;
+  margin: 3px auto;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(164, 145, 98, 0.5) 25%,
+    rgba(212, 184, 118, 0.7) 50%,
+    rgba(164, 145, 98, 0.5) 75%,
+    transparent 100%
+  );
+  flex-shrink: 0;
+}
+
+.poe-gold-divider.divider-subtle {
+  width: 64%;
+  opacity: 0.6;
+  margin: 2px auto;
+}
+
+/* Mods Section: Strictly 1-Line Rows (NO SCORING, NO DIAMOND PROFILES) */
+.eval-mods-section {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 4px;
+}
+
+.eval-col-headers {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 2px;
+}
+
+.eval-col-lbl {
+  font-family: var(--poe-font-sans);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #777365;
+  text-transform: uppercase;
+}
+
+.eval-micro-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.eval-micro-btn {
+  padding: 0 5px;
+  height: 15px;
+  font-size: 9px;
+  font-weight: 600;
+  background: transparent;
+  border: 1px solid rgba(159, 157, 138, 0.16);
+  border-radius: 3px;
+  color: #8f8b7d;
+  cursor: pointer;
+  transition: color 0.1s ease, border-color 0.1s ease, background-color 0.1s ease;
+}
+
+.eval-micro-btn:hover {
+  color: #f0eee7;
+  border-color: rgba(212, 178, 106, 0.45);
+  background: rgba(212, 178, 106, 0.1);
+}
+
+.eval-mods-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-height: 235px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 6px;
+}
+
+.eval-mods-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.eval-mods-list::-webkit-scrollbar-thumb {
+  background: rgba(159, 157, 138, 0.22);
+  border-radius: 4px;
+}
+
+.eval-top-mods {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+/* Strictly 1-Line Mod Row: symmetric [Tier 34px] | [Dead-Center 1-Line Mod Text 1fr] | [Balance 34px] */
+.eval-1line-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 4px;
+  min-height: 22px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background-color 0.1s ease;
+}
+
+.eval-1line-row.is-unique-row {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 1px 6px;
+}
+
+/* Frameless variant selector (Mageblood Legacy / Rite of Passage Azmeri Spirit):
+   blends in like a regular mod line with no border or box, while remaining clickable */
+.eval-1line-row .mod-variant-select,
+.eval-1line-row .mod-variant-select.mod-variant-frameless {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  text-align: center;
+  text-align-last: center;
+  padding: 0 2px;
+  font-family: var(--poe-font-serif);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+.eval-1line-row .mod-variant-select.mod-variant-frameless:hover,
+.eval-1line-row .mod-variant-select.mod-variant-frameless:focus {
+  text-decoration: underline dotted rgba(176, 184, 255, 0.55);
+  text-underline-offset: 2px;
+}
+
+.eval-1line-row .mod-variant-select.mod-variant-frameless option {
+  background-color: #12141a;
+  color: #f0e4cc;
+  text-align: left;
+}
+
+.eval-1line-row:hover:not(.is-unmatched) {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.eval-1line-row.is-unmatched {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.eval-1line-row.is-hidden-row {
+  opacity: 0.72;
+}
+
+.eval-1line-row.is-hidden-row:hover {
+  opacity: 1;
+}
+
+/* Left Column: Tier code (P1/P3/S1/S2/P+P) OR Purple Roll % on Unique */
+.eval-tier-col {
+  font-family: var(--poe-font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  white-space: nowrap;
+  color: #8c887b;
+}
+
+.tier-kind-prefix { color: #ec7676; }
+.tier-kind-suffix { color: #7aaff1; }
+.tier-kind-fractured { color: #b9a470; }
+.tier-kind-crafted { color: #9ecbff; }
+.tier-kind-desecrated { color: #a2dc88; }
+.tier-kind-pseudo { color: #c8ad6d; font-size: 9.5px; }
+.tier-kind-rune { color: #67ddd3; font-size: 9px; }
+.tier-kind-skill { color: #9eb5ff; font-size: 9px; }
+.tier-kind-imp { color: #b9a476; font-size: 9px; }
+.tier-kind-corrupted { color: #ef6b6b; font-size: 9px; }
+.tier-kind-sanctified { color: #8ad6ff; font-size: 9px; }
+
+.eval-text-corrupted { color: #ef6b6b; }
+.eval-text-sanctified { color: #8ad6ff; }
+
+.eval-values-toggle.active {
+  border-color: rgba(212, 178, 106, 0.65);
+  background: rgba(212, 178, 106, 0.18);
+  color: #f6e0a8;
+}
+
+/* Unique Left-Column Purple Roll Quality % (matching PoE Overlay II) */
+.eval-unique-roll {
+  color: #c488f5;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.eval-unique-roll.grade-perfect {
+  color: #dda6ff;
+}
+
+.eval-unique-roll.grade-low {
+  color: #9e76be;
+}
+
+/* Center Column: Single-Line Ellipsis Mod Text Pill */
+.eval-1line-center {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.eval-mod-pill.eval-1line-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 4px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-family: var(--poe-font-serif);
+  font-size: 11.5px;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.eval-mod-text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.eval-unrecognized-icon {
+  color: #e6a84c;
+  font-family: var(--poe-font-sans);
+  font-size: 10.5px;
+  flex-shrink: 0;
+}
+
+/* PoE 2 In-Game Item Card Mod Colors (visible even when unchecked; selected gets crisp pill highlight) */
+.eval-1line-row.is-desecrated-row {
+  background: linear-gradient(
+    90deg,
+    rgba(88, 146, 54, 0.2) 0%,
+    rgba(88, 146, 54, 0.08) 50%,
+    rgba(88, 146, 54, 0.2) 100%
+  );
+}
+
+.eval-1line-row.is-desecrated-row:hover:not(.is-unmatched) {
+  background: linear-gradient(
+    90deg,
+    rgba(102, 168, 62, 0.28) 0%,
+    rgba(102, 168, 62, 0.14) 50%,
+    rgba(102, 168, 62, 0.28) 100%
+  );
+}
+
+.eval-1line-row .eval-text-mod { color: #8888ff; }
+.eval-1line-row .eval-text-skill { color: #8888ff; }
+.eval-1line-row .eval-text-rune { color: #b4d4f8; }
+.eval-1line-row .eval-text-crafted { color: #dce4ef; }
+.eval-1line-row .eval-text-fractured { color: #c4ac74; }
+.eval-1line-row .eval-text-desecrated { color: #929eff; }
+.eval-1line-row .eval-text-mutated { color: #d85858; }
+.eval-1line-row .eval-text-pseudo { color: #d4b26a; }
+
+.eval-1line-row.is-inactive .eval-mod-pill {
+  opacity: 0.84;
+}
+
+.eval-1line-row.is-inactive:hover .eval-mod-pill {
+  opacity: 0.98;
+}
+
+.eval-1line-row.is-active .eval-mod-pill.pill-selected {
+  opacity: 1;
+  background: rgba(94, 106, 152, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(136, 136, 255, 0.44);
+}
+
+.eval-1line-row.is-active .eval-text-mod,
+.eval-1line-row.is-active .eval-text-skill { color: #9aa2ff; }
+.eval-1line-row.is-active .eval-text-mutated {
+  color: #f06262;
+  background: rgba(180, 48, 48, 0.24);
+  box-shadow: inset 0 0 0 1px rgba(232, 90, 90, 0.48);
+}
+.eval-1line-row.is-active .eval-text-fractured {
+  color: #e6cf8e;
+  background: rgba(162, 145, 98, 0.24);
+  box-shadow: inset 0 0 0 1px rgba(196, 172, 116, 0.5);
+}
+.eval-1line-row.is-active .eval-text-rune {
+  color: #cde4ff;
+  background: rgba(110, 170, 232, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(180, 212, 248, 0.42);
+}
+.eval-1line-row.is-active .eval-text-crafted {
+  color: #f2f6fc;
+  background: rgba(175, 192, 215, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(220, 228, 239, 0.4);
+}
+.eval-1line-row.is-active .eval-text-desecrated {
+  color: #a6b4ff;
+  background: rgba(96, 160, 62, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(140, 214, 96, 0.52);
+}
+.eval-1line-row.is-active .eval-text-pseudo {
+  color: #f4dfb0;
+  background: rgba(212, 178, 106, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(212, 178, 106, 0.44);
+}
+
+.eval-inline-merge {
+  font-family: var(--poe-font-sans);
+  flex-shrink: 0;
+}
+
+/* Right Column: Compact 1-Line Min/Max Inputs (EE2 speed, 0 extra vertical lines) */
+.eval-1line-bounds {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  opacity: 0.42;
+  transition: opacity 0.12s ease;
+}
+
+.eval-1line-bounds.bounds-active,
+.eval-1line-row:hover .eval-1line-bounds {
+  opacity: 1;
+}
+
+.eval-1line-input {
+  width: 36px;
+  height: 18px;
+  padding: 0 2px;
+  font-family: var(--poe-font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  background: #171612;
+  border: 1px solid #35332a;
+  border-radius: 3px;
+  color: #f0eee7;
+  outline: none;
+}
+
+.eval-1line-max {
+  width: 34px;
+  color: #cbc9bf;
+}
+
+.eval-1line-input:hover {
+  border-color: #625d4a;
+}
+
+.eval-1line-input:focus {
+  border-color: var(--min-accent);
+  background: #1f1e18;
+}
+
+.eval-crafted-note {
+  text-align: center;
+  font-family: var(--poe-font-serif);
+  font-size: 10.5px;
+  color: #8c887b;
+  padding: 1px 0;
+}
+
+/* Compact Centered Toggle Bar for Pseudo & Hidden Local Mods */
+.eval-drawer-toggles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.eval-hidden-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 1px 8px;
+  background: transparent;
+  border: none;
+  border-radius: 3px;
+  font-family: var(--poe-font-sans);
+  font-size: 10.5px;
+  color: #8c887b;
+  cursor: pointer;
+  transition: color 0.12s ease, background-color 0.12s ease;
+}
+
+.eval-hidden-toggle:hover,
+.eval-hidden-toggle.active {
+  color: #e6e6df;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.eval-hidden-chev {
+  font-size: 10px;
+  opacity: 0.75;
+}
+
+.eval-hidden-group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-top: 2px;
+  padding-top: 2px;
+  border-top: 1px dashed rgba(159, 157, 138, 0.16);
+}
+
+/* Centered Status Pills: CULTIVATED VAAL UNIQUE / MODIFIABLE / CORRUPTED / FRACTURED */
+.eval-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 2px 8px 3px;
+}
+
+.eval-status-pill {
+  padding: 1px 7px;
+  border-radius: 3px;
+  font-family: var(--poe-font-serif);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: filter 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.eval-status-pill:hover {
+  filter: brightness(1.14);
+}
+
+.eval-status-pill.status-cultivated {
+  background: rgba(160, 42, 42, 0.24);
+  border-color: rgba(215, 76, 76, 0.45);
+  color: #e66a6a;
+  cursor: default;
+}
+
+.eval-status-pill.status-modifiable {
+  background: #2f3340;
+  border-color: rgba(140, 158, 255, 0.32);
+  color: #8c9eff;
+}
+
+.eval-status-pill.status-corrupted {
+  background: rgba(185, 42, 42, 0.28);
+  border-color: rgba(235, 86, 86, 0.58);
+  color: #ff6e6e;
+}
+
+.eval-status-pill.status-corrupted-hint {
+  background: rgba(185, 42, 42, 0.12);
+  border-color: rgba(235, 86, 86, 0.36);
+  color: #e08282;
+}
+
+.eval-status-pill.status-fractured {
+  background: rgba(162, 145, 98, 0.28);
+  border-color: #a29162;
+  color: #f4dfab;
+}
+
+.eval-status-pill.status-fractured-hint {
+  background: rgba(162, 145, 98, 0.12);
+  border-color: rgba(162, 145, 98, 0.38);
+  color: #c9b98c;
+}
+
+.eval-status-pill.status-sanctified {
+  background: rgba(196, 178, 255, 0.22);
+  border-color: rgba(212, 198, 255, 0.62);
+  color: #ece4ff;
+}
+
+.eval-status-pill.status-sanctified-hint {
+  background: rgba(196, 178, 255, 0.1);
+  border-color: rgba(212, 198, 255, 0.34);
+  color: #c8bce8;
+}
+
+.eval-status-pill.status-neutral {
+  background: #252420;
+  border-color: rgba(159, 157, 138, 0.24);
+  color: #b4b0a2;
+}
+
+.eval-status-pill.status-open-affix {
+  background: rgba(35, 34, 29, 0.72);
+  border-color: rgba(159, 157, 138, 0.24);
+  color: #a8a496;
+  font-family: var(--poe-font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+}
+
+.eval-status-pill.status-open-affix.active {
+  background: rgba(87, 214, 204, 0.16);
+  border-color: rgba(87, 214, 204, 0.58);
+  color: #7ee8de;
+}
+
+.eval-collapse-seller-btn {
+  padding: 0 5px;
+  height: 16px;
+  font-size: 9px;
+  font-weight: 600;
+  border-radius: 3px;
+  background: transparent;
+  border: 1px solid rgba(159, 157, 138, 0.22);
+  color: #8c887b;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.eval-collapse-seller-btn:hover {
+  color: #e6e6df;
+  border-color: rgba(159, 157, 138, 0.45);
+}
+
+.eval-collapse-seller-btn.active {
+  background: rgba(212, 178, 106, 0.14);
+  border-color: rgba(212, 178, 106, 0.48);
+  color: #ebd094;
+}
+
+.seller-dup-badge {
+  margin-left: 4px;
+  padding: 0 3px;
+  font-size: 9px;
+  font-weight: 700;
+  border-radius: 3px;
+  background: rgba(212, 178, 106, 0.18);
+  color: #ebd094;
+}
+
+.eval-gem-body {
+  padding: 8px;
+}
+
+.eval-mageblood-dup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #d4b26a;
+  padding: 2px 0;
+}
+
+/* ==========================================================================
+   LOWER MARKET SECTION: ESTIMATED VALUE CARD + META STRIP + 3 DROPDOWNS
+   ========================================================================== */
+.eval-market-wrap {
+  gap: 5px !important;
+}
+
+.eval-estimate-card.eval-est-1line {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 26px;
+  padding: 3px 8px;
+  background: #141310;
+  border: 1px solid #2e2c25;
+  border-radius: 5px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.eval-est-left,
+.eval-est-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.eval-est-right {
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: #9e9a8d;
+  overflow: hidden;
+}
+
+.eval-est-range {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.eval-est-title {
+  font-family: var(--poe-font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #9e9a8d;
+}
+
+.eval-est-copy {
+  height: 16px !important;
+  padding: 0 3px !important;
+  border-radius: 3px;
+}
+
+.eval-est-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--poe-font-sans);
+  font-size: 13.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color: #f4f2eb;
+}
+
+.eval-est-approx {
+  font-weight: 600;
+  color: #d6d2c6;
+}
+
+.eval-est-orb {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+}
+
+.eval-est-cur-txt {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.eval-est-loading,
+.eval-est-empty {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #8f8b7d;
+  padding: 0;
+}
+
+.eval-ninja-rate {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #c8ad6d;
+}
+
+.eval-ninja-rate strong {
+  color: #f4d68c;
+}
+
+.rel-vhigh { color: #5ad963 !important; }
+.rel-high { color: #7ee89c !important; }
+.rel-mod { color: #e6be60 !important; }
+.rel-low { color: #fd7907 !important; }
+.rel-vlow { color: #ef4343 !important; }
+
+/* Meta Strip: 10/29 | Results from pathofexile.com/trade | ↻ */
+.eval-meta-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 2px;
+  font-size: 11px;
+  color: #9e9a8d;
+  flex-shrink: 0;
+}
+
+.eval-meta-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+  color: #9e9a8d;
+}
+
+.eval-trade-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: #9e9a8d;
+  cursor: pointer;
+}
+
+.eval-trade-link span {
+  text-decoration: underline;
+  color: #dcd8cd;
+}
+
+.eval-trade-link:hover span {
+  color: #ffe3c7;
+}
+
+.eval-trade-link.is-static {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.eval-meta-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.eval-search-pill {
+  padding: 2px 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  border-radius: 4px;
+  background: var(--min-accent);
+  border: 1px solid #f6dc9b;
+  color: #12100b;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(212, 178, 106, 0.45);
+}
+
+.eval-search-pill:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.eval-refresh-btn {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: #a6a296;
+  cursor: pointer;
+  transition: color 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.eval-refresh-btn:hover:not(:disabled) {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--min-line);
+}
+
+.eval-refresh-btn.is-dirty {
+  color: #f4d68c;
+  border-color: rgba(212, 178, 106, 0.45);
+}
+
+/* 3-Column Rounded Dark Dropdown Row */
+.eval-trade-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.eval-filter-select {
+  width: 100%;
+  min-width: 0;
+  padding: 5px 7px;
+  font-family: var(--poe-font-sans);
+  font-size: 11.5px;
+  background: #161512;
+  border: 1px solid #35332b;
+  border-radius: 5px;
+  color: #e6e6df;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.eval-filter-select:hover {
+  border-color: #545142;
+  background: #1d1c17;
+}
+
+.eval-filter-select:focus {
+  border-color: var(--min-accent);
+}
+
+.eval-filter-select option {
+  background-color: #161512;
+  color: #e6e6df;
+}
+
+/* Listings Table Polish */
+.eval-table {
+  border: 1px solid #2b2923 !important;
+  border-radius: 6px !important;
+  background: #12110e !important;
+}
+
+.eval-table-head {
+  background: #23221d !important;
+  padding: 6px 8px !important;
+  font-size: 11px !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  color: #cbc9bf !important;
+  border-bottom: 1px solid #31302a !important;
+}
+
+.eval-table-row {
+  padding: 5px 8px !important;
+  border-bottom: 1px solid #23221d !important;
+}
+
+.eval-table-row:hover {
+  background: #1e1d18 !important;
+}
+
+.eval-table .listing-eye-btn {
+  border-radius: 4px;
+  border-color: #3a382f;
+  background: #181713;
+}
+
+.eval-table .listing-price {
+  color: #f4f2eb;
+}
+
+.eval-table .listing-time {
+  font-size: 11px;
+  color: #9e9a8d;
+  white-space: nowrap;
+}
+
+.eval-table .listing-row {
+  grid-template-columns: 84px 38px 42px 1fr 54px;
+}
+
+.eval-hover-row {
+  cursor: pointer;
+}
+
+/* Detached Floating Listing Card Window (?mode=listing_card) */
+.detached-card-root {
+  width: 100vw;
+  min-height: 100vh;
+  padding: 2px;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.detached-listing-card {
+  position: relative;
+  width: 100%;
+  margin: 0 !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(212, 178, 106, 0.25) !important;
+}
+
+.detached-listing-card.is-pinned-card {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.9), 0 0 0 1.5px rgba(244, 214, 140, 0.72) !important;
+}
+
+.detached-card-body {
+  max-height: 580px;
+  overflow-y: auto;
+}
+
+.detached-card-actions {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.card-pin-btn {
+  padding: 2px 7px;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 3px;
+  background: rgba(16, 15, 12, 0.92);
+  border: 1px solid rgba(212, 178, 106, 0.55);
+  color: #f0dfa8;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+.card-pin-btn:hover {
+  background: rgba(40, 36, 26, 0.96);
+  border-color: #f4d68c;
+}
+
+.card-pin-btn.is-pinned {
+  background: rgba(212, 178, 106, 0.26);
+  border-color: #f4d68c;
+  color: #fff2cc;
+}
+
+.card-pin-close-btn {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  line-height: 1;
+  border-radius: 3px;
+  background: rgba(28, 16, 16, 0.92);
+  border: 1px solid rgba(220, 90, 90, 0.55);
+  color: #ff9c9c;
+  cursor: pointer;
+}
+
+.card-pin-close-btn:hover {
+  background: rgba(160, 42, 42, 0.85);
+  color: #ffffff;
+}
+
+.card-sprite-header.is-draggable {
+  cursor: move;
+}
+
+.card-alt-hint {
+  font-size: 9.5px;
+  color: #8c887b;
+  letter-spacing: 0.02em;
+}
+
+.card-mod-desecrated-row {
+  background: linear-gradient(
+    90deg,
+    rgba(88, 146, 54, 0.22) 0%,
+    rgba(88, 146, 54, 0.08) 50%,
+    rgba(88, 146, 54, 0.22) 100%
+  );
+  border-radius: 2px;
+}
+
+/* Official In-Game PoE 2 Rune Socket Overlay + No-AS DPS / No-Rune Def in Listed Item Cards */
+.poe-card-icon-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.poe-card-socket-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  place-items: center;
+  gap: 3px;
+  pointer-events: auto;
+}
+
+.poe-card-socket-grid.cols-1 {
+  grid-template-columns: repeat(1, 24px);
+}
+
+.poe-card-socket-grid.cols-2 {
+  grid-template-columns: repeat(2, 24px);
+}
+
+.poe-card-socket-img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.95));
+}
+
+.stat-noas {
+  color: #e6c67a !important;
+  border-color: rgba(230, 198, 122, 0.32) !important;
+}
+
+.poe-card-norune-strip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 1px 7px;
+  border-radius: 3px;
+  background: rgba(87, 214, 204, 0.08);
+  border: 1px solid rgba(87, 214, 204, 0.24);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: #9edcd6;
+}
+
+.poe-card-norune-strip .norune-lbl {
+  color: #6bc9c0;
+  font-weight: 600;
+}
+
+.poe-card-norune-strip strong {
+  color: #e6f7f5;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   BULK EXCHANGE TABLE + POE.NINJA INSTANT PRICING + STACK VALUE + DIV RATE
+   ========================================================================== */
+.eval-table .eval-bulk-row {
+  grid-template-columns: 112px 54px 1fr 56px;
+}
+
+.bulk-ratio-sub {
+  margin-left: 4px;
+  padding: 0 3px;
+  font-size: 9px;
+  font-weight: 600;
+  color: #a6a296;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bulk-stock-val {
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #7ee8de;
+}
+
+.bulk-mode-badge {
+  padding: 0 4px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border-radius: 3px;
+  background: rgba(87, 214, 204, 0.16);
+  border: 1px solid rgba(87, 214, 204, 0.42);
+  color: #7ee8de;
+}
+
+.eval-ninja-strip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 3px;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: #a6a296;
+}
+
+.eval-ninja-strip strong {
+  color: #e6e3da;
+  font-weight: 700;
+}
+
+.eval-ninja-dot {
+  color: #6b675c;
+}
+
+.eval-ninja-rate {
+  color: #c8ad6d;
+}
+
+.eval-ninja-rate strong {
+  color: #f4d68c;
+}
+
+.rel-vhigh { color: #5ad963 !important; }
+.rel-high { color: #7ee89c !important; }
+.rel-mod { color: #e6be60 !important; }
+.rel-low { color: #fd7907 !important; }
+.rel-vlow { color: #ef4343 !important; }
+
+.eval-ninja-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: #dcd8cd;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.eval-ninja-link:hover {
+  color: #ffe3c7;
+}
+
+.ninja-trend-up {
+  color: #5ad963;
+  font-weight: 700;
+}
+
+.ninja-trend-down {
+  color: #ef5e5e;
+  font-weight: 700;
+}
+
+.eval-div-equiv {
+  font-size: 11px;
+  font-weight: 600;
+  color: #ebd094;
+}
+
+.eval-stack-pill {
+  padding: 0 5px;
+  border-radius: 3px;
+  background: rgba(212, 178, 106, 0.14);
+  border: 1px solid rgba(212, 178, 106, 0.36);
+  color: #dcd0b0;
+}
+
+.eval-stack-pill strong {
+  color: #f6e0a8;
+}
+
+.eval-filter-select:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.footer-rate-pill {
+  margin-right: 6px;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  border-radius: 3px;
+  background: rgba(212, 178, 106, 0.12);
+  border: 1px solid rgba(212, 178, 106, 0.34);
+  color: #ebd094;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   DETACHED LEFT FLOATING MOD VALUES (SLIM ROW-ALIGNED SLIDING DRAWER + RIGHT ARROW TAB)
+   ========================================================================== */
+.mod-bounds-shell {
+  width: 100%;
+  height: 100%;
+  padding: 2px 0 2px 2px;
+  background: transparent;
+}
+
+.mod-bounds-shell.is-window-compact {
+  padding: 2px 0;
+}
+
+.mod-bounds-layout {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+
+.mod-bounds-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.mod-bounds-strip {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: rgba(10, 11, 14, 0.94);
+  border: 1px solid rgba(162, 145, 98, 0.42);
+  border-right: none;
+  border-radius: 4px 0 0 4px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+}
+
+.mod-bounds-drawer {
+  will-change: transform, opacity;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.18s ease;
+}
+
+.mod-bounds-drawer.is-open {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.mod-bounds-drawer.is-closed {
+  transform: translateX(100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mod-bounds-arrow-tab {
+  width: 18px;
+  height: 52px;
+  margin-top: 18px;
+  padding: 0;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(14, 15, 20, 0.96);
+  border: 1px solid rgba(162, 145, 98, 0.52);
+  border-right: 1px solid rgba(162, 145, 98, 0.28);
+  border-radius: 4px 0 0 4px;
+  color: #dfcb9b;
+  cursor: pointer;
+  box-shadow: -4px 4px 14px rgba(0, 0, 0, 0.65);
+  transition:
+    background-color 0.14s ease,
+    border-color 0.14s ease,
+    color 0.14s ease;
+}
+
+.mod-bounds-arrow-tab.is-open {
+  border-radius: 0;
+  border-left-color: rgba(162, 145, 98, 0.28);
+}
+
+.mod-bounds-arrow-tab:hover {
+  background: rgba(212, 178, 106, 0.22);
+  border-color: rgba(212, 178, 106, 0.75);
+  color: #fff3d1;
+}
+
+.mod-bounds-arrow-glyph {
+  font-size: 9px;
+  line-height: 1;
+}
+
+.mod-bounds-topbar {
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+  background: rgba(255, 255, 255, 0.035);
+  border-bottom: 1px solid rgba(162, 145, 98, 0.22);
+  cursor: move;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.mod-bounds-mini-lbl {
+  font-family: var(--poe-font-sans);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: #b7a780;
+}
+
+.mod-bounds-mini-close {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: #9e9684;
+  font-size: 12px;
+  line-height: 1;
+  padding: 0 2px;
+  cursor: pointer;
+}
+
+.mod-bounds-mini-close:hover {
+  color: #f3dfb0;
+}
+
+.mod-bounds-canvas {
+  position: relative;
+  width: 100%;
+  margin: 3px 0;
+}
+
+.mod-bounds-aligned-row {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  align-items: center;
+}
+
+.mod-bounds-box {
+  width: 100%;
+  height: 18px;
+  padding: 0 3px;
+  font-family: var(--poe-font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: #9a968c;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 3px;
+  outline: none;
+  -moz-appearance: textfield;
+}
+
+.mod-bounds-box::-webkit-outer-spin-button,
+.mod-bounds-box::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.mod-bounds-box::placeholder {
+  color: rgba(154, 150, 140, 0.45);
+  font-weight: 400;
+}
+
+.mod-bounds-aligned-row.is-active .mod-bounds-box {
+  color: #f0e6cc;
+  background: rgba(255, 255, 255, 0.075);
+  border-color: rgba(212, 178, 106, 0.42);
+}
+
+.mod-bounds-box:focus {
+  border-color: rgba(212, 178, 106, 0.85) !important;
+  color: #ffffff !important;
+  background: rgba(212, 178, 106, 0.14) !important;
+}

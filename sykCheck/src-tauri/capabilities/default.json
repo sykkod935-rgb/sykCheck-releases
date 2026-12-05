@@ -1,0 +1,10 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Minimal event listener permissions shared by all overlay windows that receive Rust events.",
+  "windows": ["main", "map_tablet", "settings", "toast", "listing_card", "mod_bounds"],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten"
+  ]
+}

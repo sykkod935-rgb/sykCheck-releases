@@ -1,0 +1,552 @@
+@font-face {
+  font-family: "FontinSmallCaps";
+  src: url("/poe2-headers/fontin-smallcaps.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --poe-font-serif: "FontinSmallCaps", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --poe-font-sans: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Warm Obsidian-Stone Palette (inspired by PoE 2 dark stone & antique brass) */
+  --stone-100: #11110e;
+  --stone-200: #161512;
+  --stone-300: #23221d;
+  --stone-400: #31302a;
+  --stone-500: #474538;
+  --stone-600: #73715e;
+  --stone-700: #9f9d8a;
+  --stone-800: #cbc9bf;
+  --stone-900: #e6e6df;
+
+  --min-bg: rgba(17, 17, 14, 0.95);
+  --min-surface: rgba(22, 21, 18, 0.9);
+  --min-elevated: rgba(35, 34, 29, 0.94);
+  --min-line: rgba(159, 157, 138, 0.14);
+  --min-line-strong: rgba(159, 157, 138, 0.28);
+  --min-text: #e6e6df;
+  --min-muted: #9f9d8a;
+  --min-accent: #d4b26a;
+  --min-accent-light: #ffe3c7;
+  --poe-mod-blue: #8c9eff;
+  --poe-rune-teal: #57d6cc;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  background: transparent !important;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: var(--poe-font-sans);
+  color: var(--min-text);
+  user-select: none;
+}
+
+.overlay-shell {
+  width: 100%;
+  height: 100%;
+  padding: 5px;
+  display: flex;
+  position: relative;
+}
+
+/* Native Frameless Resize Handles */
+.resize-edge,
+.resize-corner {
+  position: fixed;
+  z-index: 999;
+}
+.resize-n { top: 0; left: 10px; right: 10px; height: 5px; cursor: ns-resize; }
+.resize-s { bottom: 0; left: 10px; right: 10px; height: 5px; cursor: ns-resize; }
+.resize-e { top: 10px; bottom: 10px; right: 0; width: 5px; cursor: ew-resize; }
+.resize-w { top: 10px; bottom: 10px; left: 0; width: 5px; cursor: ew-resize; }
+.resize-nw { top: 0; left: 0; width: 10px; height: 10px; cursor: nwse-resize; }
+.resize-ne { top: 0; right: 0; width: 10px; height: 10px; cursor: nesw-resize; }
+.resize-sw { bottom: 0; left: 0; width: 10px; height: 10px; cursor: nesw-resize; }
+.resize-se { bottom: 0; right: 0; width: 12px; height: 12px; cursor: nwse-resize; }
+
+/* Sharp Square Minimal Outer Frame */
+.min-frame {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--min-bg);
+  border: 1px solid var(--min-line-strong);
+  border-radius: 0;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+  contain: layout style paint;
+}
+
+/* Minimal Sharp Top Bar */
+.min-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 8px;
+  background: rgba(22, 21, 18, 0.98);
+  border-bottom: 1px solid var(--min-line);
+  cursor: move;
+}
+
+.min-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.min-mode-pills {
+  display: inline-flex;
+  gap: 0;
+  border: 1px solid var(--min-line-strong);
+  border-radius: 0;
+}
+
+.mode-pill {
+  padding: 4px 10px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--min-line);
+  border-radius: 0;
+  color: var(--min-muted);
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.mode-pill:last-child {
+  border-right: none;
+}
+
+.mode-pill:hover {
+  color: var(--min-text);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.mode-pill.active {
+  background: var(--min-accent);
+  color: #100e0a;
+  font-weight: 700;
+}
+
+.min-league {
+  font-size: 10.5px;
+  color: var(--min-muted);
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.standalone-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--min-accent);
+  padding: 2px 7px;
+  border: 1px solid rgba(212, 178, 106, 0.35);
+  background: rgba(212, 178, 106, 0.1);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.min-icon-btn {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--min-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--min-muted);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.min-icon-btn:hover,
+.min-icon-btn.active {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--min-line-strong);
+  color: #ffffff;
+}
+
+/* Main Body */
+.overlay-body {
+  flex: 1;
+  min-height: 0;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.settings-body {
+  padding: 0;
+}
+
+.map-view-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 2px;
+}
+
+.mods-list::-webkit-scrollbar,
+.listings-scroll::-webkit-scrollbar,
+.min-settings-body::-webkit-scrollbar,
+.map-view-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.mods-list::-webkit-scrollbar-thumb,
+.listings-scroll::-webkit-scrollbar-thumb,
+.min-settings-body::-webkit-scrollbar-thumb,
+.map-view-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+}
+
+.metadata-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 9px;
+  font-size: 11px;
+  background: rgba(200, 60, 60, 0.15);
+  border: 1px solid rgba(220, 80, 80, 0.35);
+  border-radius: 6px;
+  color: #f4b2b2;
+}
+
+/* ==========================================================================
+   AUTHENTIC IN-GAME POE2 3-SLICE SPRITE ITEM HEADERS
+   ========================================================================== */
+.min-item-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.poe2-sprite-header {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  height: 54px;
+  overflow: hidden;
+  position: relative;
+  background-image: var(--hdr-mid);
+  background-size: auto 100%;
+  background-repeat: repeat-x;
+  background-position: center;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.75));
+}
+
+.poe2-sprite-header.one-line {
+  height: 36px;
+}
+
+.poe2-sprite-header.card-sprite-header {
+  height: 46px;
+}
+
+.poe2-sprite-header.card-sprite-header.one-line {
+  height: 34px;
+}
+
+.poe2-sprite-left,
+.poe2-sprite-right {
+  width: 44px;
+  flex-shrink: 0;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  position: relative;
+  z-index: 2;
+}
+
+.poe2-sprite-header.one-line .poe2-sprite-left,
+.poe2-sprite-header.one-line .poe2-sprite-right {
+  width: 32px;
+}
+
+.poe2-sprite-left {
+  background-image: var(--hdr-left);
+  margin-right: -2px;
+}
+
+.poe2-sprite-right {
+  background-image: var(--hdr-right);
+  margin-left: -2px;
+}
+
+.poe2-sprite-middle {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-image: var(--hdr-mid);
+  background-size: auto 100%;
+  background-repeat: repeat-x;
+  padding: 0 6px;
+  position: relative;
+  z-index: 1;
+}
+
+.poe2-bar-icon {
+  max-width: 28px;
+  max-height: 28px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.9));
+  flex-shrink: 0;
+}
+
+.poe2-bar-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.poe2-bar-name {
+  font-family: var(--poe-font-serif);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  color: var(--bar-text);
+  text-shadow: 0 1px 3px #000000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.poe2-bar-base {
+  font-family: var(--poe-font-serif);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  color: var(--bar-text);
+  text-shadow: 0 1px 3px #000000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Official PoE2 Rarity Header Sprite Mappings */
+.rarity-rare {
+  --hdr-left: url("/poe2-headers/rare-left.webp");
+  --hdr-mid: url("/poe2-headers/rare-middle.webp");
+  --hdr-right: url("/poe2-headers/rare-right.webp");
+  --bar-text: #ffff77;
+}
+
+.rarity-unique {
+  --hdr-left: url("/poe2-headers/unique-left.webp");
+  --hdr-mid: url("/poe2-headers/unique-middle.webp");
+  --hdr-right: url("/poe2-headers/unique-right.webp");
+  --bar-text: #af6025;
+  --bar-text: #e87228;
+}
+
+.rarity-normal {
+  --hdr-left: url("/poe2-headers/normal-left.webp");
+  --hdr-mid: url("/poe2-headers/normal-middle.webp");
+  --hdr-right: url("/poe2-headers/normal-right.webp");
+  --bar-text: #e6e2dc;
+}
+
+.rarity-magic {
+  --hdr-left: url("/poe2-headers/magic-left.webp");
+  --hdr-mid: url("/poe2-headers/magic-middle.webp");
+  --hdr-right: url("/poe2-headers/magic-right.webp");
+  --bar-text: #8888ff;
+}
+
+.rarity-currency {
+  --hdr-left: url("/poe2-headers/currency-left.webp");
+  --hdr-mid: url("/poe2-headers/currency-middle.webp");
+  --hdr-right: url("/poe2-headers/currency-right.webp");
+  --bar-text: #aa9e82;
+}
+
+.rarity-gem {
+  --hdr-left: url("/poe2-headers/gem-left.webp");
+  --hdr-mid: url("/poe2-headers/gem-middle.webp");
+  --hdr-right: url("/poe2-headers/gem-right.webp");
+  --bar-text: #1ba29b;
+}
+
+/* Official In-Game PoE 2 Runic / Runeforged 3-Slice Header PNG Sprites */
+.header-runeforged,
+.rarity-rare.header-runeforged {
+  --hdr-left: url("/poe2-headers/runic-rare-double-left.png");
+  --hdr-mid: url("/poe2-headers/runic-rare-double-middle.png");
+  --hdr-right: url("/poe2-headers/runic-rare-double-right.png");
+}
+
+.rarity-magic.header-runeforged {
+  --hdr-left: url("/poe2-headers/runic-magic-left.png");
+  --hdr-mid: url("/poe2-headers/runic-magic-middle.png");
+  --hdr-right: url("/poe2-headers/runic-magic-right.png");
+}
+
+.rarity-unique.header-runeforged {
+  --hdr-left: url("/poe2-headers/runic-unique-double-left.png");
+  --hdr-mid: url("/poe2-headers/runic-unique-double-middle.png");
+  --hdr-right: url("/poe2-headers/runic-unique-double-right.png");
+}
+
+/* Official In-Game PoE 2 Desecrated Abyssal Green Medallion Orbs on both header ends */
+.header-desecrated .poe2-sprite-left::after,
+.header-desecrated .poe2-sprite-right::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 21px;
+  height: 21px;
+  transform: translateY(-50%);
+  background-image: url("/poe2-headers/desecrated-orb.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+}
+
+.header-desecrated .poe2-sprite-left::after {
+  left: 7px;
+}
+
+.header-desecrated .poe2-sprite-right::after {
+  right: 7px;
+}
+
+.header-desecrated .poe2-sprite-header.one-line .poe2-sprite-left::after,
+.header-desecrated .poe2-sprite-header.one-line .poe2-sprite-right::after {
+  width: 16px;
+  height: 16px;
+}
+
+/* Minimal Meta Line below Item Header */
+.min-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--min-muted);
+}
+
+.meta-class {
+  font-family: var(--poe-font-serif);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #a8a298;
+}
+
+.meta-kv strong {
+  color: #e6e2da;
+  font-weight: 600;
+}
+
+.meta-quality strong {
+  color: var(--poe-mod-blue);
+}
+
+.meta-corrupted {
+  color: #e64d4d;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+}
+
+.meta-unid {
+  color: #e69d52;
+  font-weight: 600;
+}
+
+/* Dedicated Weapon DPS Calculator Bar */
+.dps-calc-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--min-line);
+}
+
+.dps-main {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.dps-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--min-muted);
+}
+
+.dps-total {
+  font-family: var(--poe-font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: #f4d68c;
+}
+
+.dps-q20 {
+  font-size: 10.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(212, 178, 106, 0.14);
+  color: #e6c67e;
+  font-weight: 600;
+}
+
+.dps-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.dps-chip {
+  font-size: 10.5px;
+  color: #b8b3aa;
+}
+
+.dps-phys { color: #e2dcd2; font-weight: 600; }
+.dps-ele { color: #7eb8ff; font-weight: 600; }
+.dps-chaos { color: #d685e6; font-weight: 600; }
+
